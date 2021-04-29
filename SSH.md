@@ -9,9 +9,9 @@ To generate a SSH Key just type in the terminal the following command:
 ```sh
 ssh-keygen -t rsa -b 2048
 ```
-
+![img](1.gif "Generating a ssh key")
 **t** - The type of key to be created. [SSH Algorithms](#ssh-algorithms)  
-**b** - The number of bites to be generated in the key  
+**b** - The number of bites to be generated in the key.  
 
 This will generate a public and a private key files in ~/.ssh folder.
 
@@ -20,18 +20,23 @@ Go to the folder and copy the content of the public key **.pub**.
 ```sh
 cd ~/.ssh && cat id_rsa.pub
 ```
+![img](2.gif "Open the public key and copping the content")
 
 Then go to the vlogsphere SSH key and paste it.
 
-1. intra > settings > SSH key > New SSH Key
+1. intra > settings > SSH key > New SSH Key.
 
 2. paste the public key in the white box and submit.
+
+![img](3.gif "Pasting in the vlogsphere the SSH key")
 
 Now we are able to clone any project avaliable for us as we want.
 
 ```sh
 git clone <git-vlogsphere-link> libft
 ```
+
+![img](4.gif "Cloning the libft")
 
 If you want to have acess in more than one computer you can just copy the private key and then paste it in ~/.ssh folder of the new computer.
 
