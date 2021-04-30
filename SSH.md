@@ -9,7 +9,9 @@ To generate a SSH Key just type in the terminal the following command:
 ```sh
 ssh-keygen -t rsa -b 2048
 ```
-![img](1.gif "Generating a ssh key")
+
+![img](1.gif "Generating a ssh key")  
+
 **t** - The type of key to be created. [SSH Algorithms](#ssh-algorithms)  
 **b** - The number of bites to be generated in the key.  
 
