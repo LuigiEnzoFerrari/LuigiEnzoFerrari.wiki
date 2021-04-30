@@ -28,7 +28,7 @@ Then go to the vlogsphere SSH key and paste it.
 
 1. intra > settings > SSH key > New SSH Key.
 
-2. paste the public key in the white box and submit.
+2. Paste the public key in the white box and submit.
 
 ![img](3.gif "Pasting in the vlogsphere the SSH key")
 
@@ -40,11 +40,14 @@ git clone <git-vlogsphere-link> libft
 
 ![img](4.gif "Cloning the libft")
 
-If you want to have acess in more than one computer you can just copy the private key and then paste it in ~/.ssh folder of the new computer.
+If you want to have access in more than one computer you can just copy the private key and then paste it in ~/.ssh folder of the new computer.
 
 ```sh
 cd ~/.ssh && cat id_rsa
 ```
+
+![img](5.gif "Coping the private key in another computer")  
+
 And then chmod as follow:
 
 ```sh
