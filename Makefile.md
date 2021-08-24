@@ -25,7 +25,7 @@ hello:
 ```
 <!--gif of hello to the user-->
 
-Here my goal was give to you a hello and that no depends of anything.  
+Here my goal was give to you a hello and that no depends on anything.  
 
 ## Compiling objects file
 
