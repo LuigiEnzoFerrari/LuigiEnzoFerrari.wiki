@@ -80,7 +80,7 @@ Here we:
 
 2 We Add **OBJS= $(SRCS:.c=.o)**, that just means that **OBJS** is equal to **SRCS** variable but with **.o** instead.
 
-3 We also put the objs rule as a dependenci of **NAME** so before we make the **.a** file the makefile will execute the objs rule to create the objects file.  
+3 We also put the objs rule as a dependency of **NAME** so before we make the **.a** file the makefile will execute the objs rule to create the objects file.  
 
 ## 42 Style  
 
@@ -98,7 +98,7 @@ OBJS= $(SRCS:.c=.o)
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	ar rcs $(NAME) $(OBJS)
+	$(AR) $(NAME) $(OBJS)
 
 $(OBJS): $(SRCS)
 	$(CC) -c $(SRCS)
