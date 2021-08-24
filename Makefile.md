@@ -23,7 +23,9 @@ target: depedencies
 hello:
 	echo "Hello o/"
 ```
+
 <!--gif of hello to the user-->
+![Hello](./imgs/a_hello.gif)  
 
 Here my goal was give to you a hello and that no depends on anything.  
 
@@ -31,11 +33,14 @@ Here my goal was give to you a hello and that no depends on anything.
 
 Let's create some objects file from the [libft](https://github.com/LuigiEnzoFerrari/42School_Libft) project.  
 
+
 ```mk
 objects: ft_isalpha.c ft_isdigit.c ft_strlen.c
 	gcc -c ft_isalpha.c ft_isdigit.c ft_strlen.c
 ```  
+
 **-c** - This flag creates a object file (.o) with the sources  
+![Objects](./imgs/b_objects.gif)  
 
 <!--gif about compiling *.c file into *.o-->
 
@@ -74,7 +79,10 @@ $(NAME): $(OBJS)
 
 $(OBJS): $(SRCS)
 	$(CC) -c $(SRCS)
-```
+```  
+
+![Library](./imgs/c_library.gif)  
+
 Here we:  
 1 Put the final goal of our makefile into a variable **NAME** and use it as a rule to make the libft.a.  
 
@@ -84,7 +92,7 @@ Here we:
 
 ## 42 Style  
 
-Let's create a convetion rules to make some shell commands and make our life a lot more easier.  
+Let's create a convention rules to make some shell commands and make our life a lot more easier.  
 
 ```mk
 NAME= libft.a
@@ -115,6 +123,8 @@ re: fclean all
 ```  
 
 <!--gif usinng others rules-->
+
+![Rules](./imgs/d_rules.gif)  
 
 Here we add other rules to clean the **.o** and **.a** files. 
 
