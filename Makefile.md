@@ -1,6 +1,6 @@
 # Makefile Overview
 
-As your project grows compiling the sources can become very tiring, Makefiles are the solution to simplify this task. Makefile is a special file that contains a bunch of shell commands that help you build and manage your projects automatically. 
+As your project grows compiling the sources can become very tiring, Makefiles are the solution to simplify this task. Makefile is a special file that contains a bunch of shell commands that help you build and manage your projects automatically.  
 
 # Get Started  
 
@@ -14,7 +14,7 @@ target: depedencies
 ```
 
 **target** - It's your goal, your goal can have whatever the name you want.  
-**depedencis** - whatever you need to make your goal true ( = , not every goal need a dependency  
+**depedencies** - whatever you need to make your goal true ( = , not every goal need a dependency  
 **commands** - commands shell that tells how to make your goal become true
 
 ## Running  
