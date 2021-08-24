@@ -9,7 +9,7 @@ As your projects grows compiling the sources can become very tiring, Makefiles a
 ## Syntax  
 
 ```mk
-target: depedencis
+target: depedencies
 	commands to make the target true
 ```
 
@@ -32,8 +32,8 @@ Here my goal was give to you a hello and that no depends of anything.
 Let's create some objects file from the [libft](#) project.  
 
 ```mk
-objects: ft_isalpha.c ft_isspace.c ft_strlen.c
-	gcc -c ft_isalpha.c ft_isspace.c ft_strlen.c
+objects: ft_isalpha.c ft_isdigit.c ft_strlen.c
+	gcc -c ft_isalpha.c ft_isdigit.c ft_strlen.c
 ```  
 **-c** - This flag creates a object file (.o) with the sources  
 
@@ -45,7 +45,7 @@ Let's organize the makefile and put all this files into a variables.
 
 ```mk
 CC= gcc
-SRCS= ft_isalpha.c ft_isspace.c ft_strlen.c
+SRCS= ft_isalpha.c ft_isdigit.c ft_strlen.c
 
 objs: $(SRCS)
 	$(CC) -c $(SRCS)
@@ -58,7 +58,7 @@ Now that we have basics let's make a static library (.a) with the objects files.
 
 The syntax to make a **.a** is:
 ```sh
-ar arc <library-name> <objects>
+ar rcs <library-name> <objects>
 ```  
 
 ```mk
@@ -66,15 +66,21 @@ NAME= libft.a
 
 CC= gcc
 CFLAGS= -Wall -Werror -Wextra
-SRCS= ft_isalpha.c ft_isspace.c ft_strlen.c
+SRCS= ft_isalpha.c ft_isdigit.c ft_strlen.c
+OBJS= $(SRCS:.c=.o)
 
-$(NAME): objs
-	ar arc $(NAME) objs
+$(NAME): $(OBJS)
+	ar rcs $(NAME) $(OBJS)
 
-objs: $(SRCS)
+$(OBJS): $(SRCS)
 	$(CC) -c $(SRCS)
 ```
-Here we put the final goal of our makefile into a variable **NAME** and use it as a rule to make the libft.a. We also put the objs rule as a dependenci of **NAME** so before we make the **.a** file the makefile will execute the objs rule to create the objects file.  
+Here we:  
+1 Put the final goal of our makefile into a variable **NAME** and use it as a rule to make the libft.a.  
+
+2 We Add **OBJS= $(SRCS:.c=.o)**, that just means that **OBJS** is equal to **SRCS** variable but with **.o** instead.
+
+3 We also put the objs rule as a dependenci of **NAME** so before we make the **.a** file the makefile will execute the objs rule to create the objects file.  
 
 ## 42 Style  
 
@@ -84,15 +90,15 @@ Let's create a convetion rules to make some shell commands and make our life a l
 NAME= libft.a
 CC= gcc
 CFLAGS= -Wall -Werror -Wextra
-AR= ar arc
+AR= ar rcs
 
-SRCS= ft_isalpha.c ft_isspace.c ft_strlen.c
+SRCS= ft_isalpha.c ft_isdigit.c ft_strlen.c
 OBJS= $(SRCS:.c=.o)
 
 all: $(NAME)
 
 $(NAME): $(OBJS)
-	ar arc $(NAME) $(OBJS)
+	ar rcs $(NAME) $(OBJS)
 
 $(OBJS): $(SRCS)
 	$(CC) -c $(SRCS)
@@ -110,7 +116,7 @@ re: fclean all
 
 <!--gif usinng others rules-->
 
-Here we add other rules to clean the **.o** files and **.a**. We also add **OBJS= $(SRCS:.c=.o)**, that just means that OBJS is equal to SRCS variable but with **.o** instead.
+Here we add other rules to clean the **.o** and **.a** files. 
 
-Nice know we are really fk ready to code.
+Nice! Now we are really fk ready to code.
 
