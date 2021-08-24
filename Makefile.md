@@ -29,7 +29,7 @@ Here my goal was give to you a hello and that no depends of anything.
 
 ## Compiling objects file
 
-Let's create some objects file from the [libft](#) project.  
+Let's create some objects file from the [libft](https://github.com/LuigiEnzoFerrari/42School_Libft) project.  
 
 ```mk
 objects: ft_isalpha.c ft_isdigit.c ft_strlen.c
