@@ -7,22 +7,26 @@ SSH keys are a matching set of cryptographic keys which can be used for authenti
 To generate a SSH Key just type in the terminal the following command:
 
 ```sh
-ssh-keygen -t rsa -b 2048
+ssh-keygen -t ecdsa
 ```
 
-![img](1.gif "Generating a ssh key")  
+![img](one.gif "Generating a ssh key")  
+
+### Flags
 
 **t** - The type of key to be created. [SSH Algorithms](#ssh-algorithms)  
 **b** - The number of bites to be generated in the key.  
 
-This will generate a public and a private key files in ~/.ssh folder.
+If you just type **ssh-keygen**, for default will create a key of the type **rsa**. You don't wanna do that.
+
+This generated a public and a private key files in ~/.ssh folder.
 
 Go to the folder and copy the content of the public key **.pub**.
 
 ```sh
 cd ~/.ssh && cat id_rsa.pub
 ```
-![img](2.gif "Open the public key and copping the content")
+![img](two.gif "Open the public key and copping the content")
 
 Then go to the vlogsphere SSH key and paste it.
 
@@ -46,9 +50,7 @@ If you want to have access in more than one computer you can just copy the priva
 cd ~/.ssh && cat id_rsa
 ```
 
-![img](5.gif "Coping the private key in another computer")  
-
-And then chmod as follow:
+And then change the default permissions as follow:
 
 ```sh
 chmod 600 *
